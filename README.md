@@ -28,11 +28,22 @@ brew install blueutil
 
 ## Configuration
 
-Create a `.env` file in the project root:
+The tool looks for `TRACKPAD_MAC` in the following order:
 
-```
-TRACKPAD_MAC=AA:BB:CC:DD:EE:FF
-```
+1. **Environment variable** — set it in your shell profile for the simplest setup:
+   ```bash
+   export TRACKPAD_MAC=AA:BB:CC:DD:EE:FF
+   ```
+
+2. **`.env` in the current directory** — useful when running from the project folder:
+   ```
+   TRACKPAD_MAC=AA:BB:CC:DD:EE:FF
+   ```
+
+3. **`~/.trackpad-toggler.env`** — recommended when using the global CLI so it works from any directory:
+   ```bash
+   echo "TRACKPAD_MAC=AA:BB:CC:DD:EE:FF" > ~/.trackpad-toggler.env
+   ```
 
 Replace `AA:BB:CC:DD:EE:FF` with your actual trackpad's MAC address.
 
